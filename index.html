@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<div class="weather-app">
+    <!-- Floating City Manager Trigger Button -->
+    <button id="city-manager-btn" class="floating-bottom-btn left-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+    </button>
+
+    <!-- Top Main Weather Info -->
+    <div class="current-weather">
+        <h1 class="city-name" id="city-title">Seoul</h1>
+        <p class="temperature">29°</p>
+        <p class="condition">Cloudy</p>
+
+        <!-- Extra Weather Details -->
+        <div class="weather-details">
+            <p class="high-low">↑34°/↓26°</p>
+            <p class="feels-like">Feels like 33°</p>
+            <!-- REMOVED: Date and Time elements are completely gone from here -->
+        </div>
+        
+        <!-- Severe Weather Alert Section -->
+        <div class="alert-container">
+            <div class="alert-slider">
+                <!-- Card 1: Heat Wave -->
+                <div class="alert-card">
+                    <div class="alert-header">
+                        <span class="alert-icon">⚠️</span>
+                        <span class="alert-title">Severe weather alerts</span>
+                    </div>
+                    <p class="alert-desc">Heat Wave Advisory in effect</p>
+                </div>
+
+                <!-- Card 2: Tropical Night -->
+                <div class="alert-card">
+                    <div class="alert-header">
+                        <span class="alert-icon">⚠️</span>
+                        <span class="alert-title">Severe weather alerts</span>
+                    </div>
+                    <p class="alert-desc">Tropical Night Advisory is in effect</p>
+                </div>
+            </div>
+
+            <!-- Indicator Dots -->
+            <div class="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+            </div>
+        </div>
+
+        <!-- Hourly Forecast & Summary Card -->
+        <div class="forecast-card">
+            <p class="forecast-summary">
+                Rain developing during the afternoon. Highs 30 to 32°C and lows 22 to 24°C.
+            </p>
+            <hr class="forecast-divider">
+
+            <div class="hourly-container" id="hourly-forecast-row"></div>
+
+            <div class="forecast-footer">
+                <a href="#" class="footer-link">48-hour forecast &gt;</a>
+            </div>
+        </div>
+
+        <!-- Auto-Sliding Insights Section -->
+        <div class="insights-container">
+            <div class="insights-slider">
+                <!-- Card 1: Grab an Umbrella -->
+                <div class="insight-card">
+                    <div class="insights-main-content">
+                        <div class="insights-header">
+                            <span class="insights-icon">☔︎︎</span>
+                            <span class="insights-title">Grab an Umbrella</span>
+                        </div>
+                        <p class="insights-desc">Thunderstorms likely to continue</p>
+                    </div>
+                    <div class="insight-metric-badge">35mm</div>
+                </div>
+
+                <!-- Card 2: No-precipitation Day Ahead -->
+                <div class="insight-card">
+                    <div class="insights-main-content">
+                        <div class="insight-header">
+                            <span class="insight-icon">🏔️</span>
+                            <span class="insight-title">No-precipitation Day Ahead</span>
+                        </div>
+                        <p class="insight-desc">Expect Thursday to be the next no precipitation day</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Tomorrow's Temperature -->
+                <div class="insight-card">
+                    <div class="insight-main-content">
+                        <div class="insight-header">
+                            <span class="insight-icon">🌡️</span>
+                            <span class="insight-title">Tomorrow's Temperature</span>
+                        </div>
+                        <p class="insight-desc">Temperatures a little lower than today</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Don't miss tomorrow's sun... -->
+                <div class="insight-card layout-split">
+                    <div class="insight-main-content">
+                        <div class="insight-header">
+                            <span class="insight-icon">☀️</span>
+                            <span class="insight-title">Don't miss tomorrow's sun...</span>
+                        </div>
+                        <p class="insight-desc">Sunrise will be at 5:22 am</p>
+                    </div>
+                    <div class="sunrise-graphic-box">
+                        <div class="sunrise-curve-arc"></div>
+                        <span class="sunrise-time-label">5:22 am</span>
+                    </div>
+                </div> 
+            </div> 
+
+            <!-- FIXED: Corrected attribute format string syntax here -->
+            <div class="insights-dots">
+                <span class="ins-dot active" data-index="0"></span>
+                <span class="ins-dot" data-index="1"></span>
+                <span class="ins-dot" data-index="2"></span>
+                <span class="ins-dot" data-index="3"></span>
+            </div>
+        </div> 
+    </div>
+
+    <!-- 15-Day Dynamic Forecast Section -->
+<div class="forecast-card-static" id="daily-forecast-container"></div>
+        
+
+    <!-- Floating Search Trigger Button -->
+    <button id="search-trigger-btn" class="search-trigger-btn">🔍</button>
+
+    <!-- Search Overlay Popup Modal -->
+    <div id="search-overlay" class="search-overlay hidden">
+        <div class="search-modal-content">
+            <div class="search-modal-header">
+                <button id="close-search-btn" class="close-search-btn">✕</button>
+                <h2>Search Location</h2>
+            </div>
+            <div class="search-input-wrapper">
+                <input type="text" id="city-search-input" placeholder="Enter city name...">
+                <div id="suggestions-list" class="suggestions-dropdown" style="display: none;"></div>
+                <button id="execute-search-btn">Search</button>
+            </div>
+        </div>
+    </div> 
+</div> 
+
+<script src="index.js"></script>
+</body>
+</html>
